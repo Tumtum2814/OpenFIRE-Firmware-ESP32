@@ -167,6 +167,12 @@ public:
     /// @brief Pin functions array
     static inline int8_t pins[OF_Const::boardInputsCount] = { -1 };
 
+    #ifdef OV2640_CAM
+        // Boards with the OV2640 on board start with it, whatever the build default is.
+        #undef CAMERA_DEFAULT
+        #define CAMERA_DEFAULT OF_Const::OmniVision_OV2640
+    #endif
+
     #ifndef CAMERA_DEFAULT
         #define CAMERA_DEFAULT OF_Const::PixArt_PAJ7025R2
     #endif

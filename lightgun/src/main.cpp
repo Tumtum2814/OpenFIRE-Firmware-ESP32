@@ -800,8 +800,8 @@ CheckBootRequests();
     // su batteria (da 5ms a ~15ms) offre più CPU all'ESP-NOW limitando possibili lag di sistema, ma
     // ho riscontrato che funziona comunque bene alla stessa frequenza usata con connessione via cavo,
     // quindi l'ho impostata uguale ovvero 209Hz che corrisponde a circa 5ms
-    if (TinyUSBDevices.onBattery) startIrCamTimer(OpenFIRECamera::Profile().fps);  // set to 5ms for wireless too... e.g., 100->10ms, 66->15ms for wireless connection / impostato a 5ms anche per wireless ... es. 100->10ms 66 -> 15ms per connessione wireless
-      else startIrCamTimer(OpenFIRECamera::Profile().fps); // 5ms for wired connection / 5ms per connessione via cavo
+    if (TinyUSBDevices.onBattery) startIrCamTimer(OpenFIRECamera::PollRate());  // set to 5ms for wireless too... e.g., 100->10ms, 66->15ms for wireless connection / impostato a 5ms anche per wireless ... es. 100->10ms 66 -> 15ms per connessione wireless
+      else startIrCamTimer(OpenFIRECamera::PollRate()); // 5ms for wired connection / 5ms per connessione via cavo
 
     // First boot sanity checks; all zeroes are initial config
     if((OF_Prefs::profiles[OF_Prefs::currentProfile].topOffset    == 0 &&

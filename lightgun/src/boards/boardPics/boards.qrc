@@ -11,6 +11,7 @@
         <file alias="esp32-s3-devkitc-1">esp32-s3-devkitc-1.svg</file>
         <file alias="waveshare-esp32-s3-pico">waveshare-esp32-s3-pico.svg</file>
         <file alias="waveshare-esp32-s3-zero">waveshare-esp32-s3-zero.svg</file>
+        <file alias="freenove-esp32-s3-cam">freenove-esp32-s3-cam.svg</file>
         <file alias="generic">generic.svg</file>
     </qresource>
 </RCC>

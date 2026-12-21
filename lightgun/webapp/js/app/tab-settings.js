@@ -241,6 +241,11 @@
                     "accessibleName": "PixArt PAJ7025 R3",
                     "text": "PixArt PAJ7025 R3"
             },
+            "camModel_OV2640": {
+                    "whatsThis": "<html><head/><body><p>This is the <span style=\" font-weight:700;\">ordinary camera</span> on the Freenove ESP32-S3 board. It needs no emitters: it finds the corners of the lit screen.</p><p>A thin white border around the game keeps it working in dark scenes.</p></body></html>",
+                    "accessibleName": "OV2640 (no emitters)",
+                    "text": "OV2640 (no emitters)"
+            },
             "label_cameraParallax": {
                     "text": "Parallax correction (camera below the sight):"
             },
@@ -469,7 +474,7 @@
         const unlock = checkbox(text('cameraModelUnlockToggle', 'text'), false, (on) => { cameraUnlocked = on; update(); },
             { title: text('cameraModelUnlockToggle', 'toolTip') });
         track(unlock, 'cameraModelUnlockToggle');
-        const cameraNames = ['camModel_DFRobot', 'camModel_PAJ7025R2', 'camModel_PAJ7025R3'];
+        const cameraNames = ['camModel_DFRobot', 'camModel_PAJ7025R2', 'camModel_PAJ7025R3', 'camModel_OV2640'];
         const cameraRadios = cameraNames.map((name, model) => track(radio('of-camera-model', text(name, 'text'), false, () => {
             state.setCameraModel(model);   // a different camera starts again from its default lens values
             app.refresh();
@@ -587,6 +592,9 @@
                 node.input.checked = settings[T.cameraModel] === model;
                 node.input.disabled = !cameraUnlocked;
             });
+            // The OV2640 is wired to its board: the other boards cannot use it.
+            const ov2640 = OF.Boards.shared.cameraModel_e.OmniVision_OV2640;
+            cameraRadios[ov2640].hidden = state.layoutBoard !== 'freenove-esp32-s3-cam' && settings[T.cameraModel] !== ov2640;
             controls.cameraParallaxBox.disabled = !cameraUnlocked;
             const lens = ['k1', 'k2', 'focal'].map((key) => state.lensValue(key));
             const names = [t('K1'), t('K2'), t('focal ratio')];

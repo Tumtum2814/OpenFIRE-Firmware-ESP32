@@ -109,6 +109,18 @@ bool OpenFIRECamera::Select() {
         PAJ7025ExtendedCapabilities
     };
 
+    #ifdef OV2640_CAM
+    static const CameraOps OV2640Ops = {
+        &OpenFIRECamera::BeginOV2640,
+        &OpenFIRECamera::ReadOV2640Basic,
+        &OpenFIRECamera::ReadOV2640Extended,
+        &OpenFIRECamera::DataFormatOV2640,
+        &OpenFIRECamera::SensitivityOV2640,
+        &OpenFIRECamera::EndOV2640,
+        0
+    };
+    #endif // OV2640_CAM
+
     if (ready) {
         return false;
     }
@@ -137,6 +149,12 @@ bool OpenFIRECamera::Select() {
             activeRecord = &OpenFIRE_CameraProfiles::PixArt_PAJ7025R3;
             activeOps = &PAJ7025R3Ops;
             break;
+        #ifdef OV2640_CAM
+        case OF_Const::OmniVision_OV2640:
+            activeRecord = &OpenFIRE_CameraProfiles::OmniVision_OV2640;
+            activeOps = &OV2640Ops;
+            break;
+        #endif // OV2640_CAM
     }
 
     // EN: Every consumer reads the camera record through Profile(): a copy in RAM, where the

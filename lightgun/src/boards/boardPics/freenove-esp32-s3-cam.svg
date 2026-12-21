@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="74mm" height="205mm" viewBox="0 0 74 205">
+<rect x="0" y="22" width="74" height="183" rx="2" fill="#15181c"/>
+<rect x="14" y="2" width="46" height="66" rx="1" fill="#22262b"/><rect x="17" y="24" width="40" height="42" rx="1" fill="#b9bcc0"/>
+<rect x="16" y="88" width="42" height="16" rx="1" fill="#f2f2f2"/><rect x="25" y="106" width="24" height="24" rx="2" fill="#2b2f35"/><circle cx="37" cy="118" r="8" fill="#0b0d10" stroke="#5b6470" stroke-width="1.5"/>
+<rect x="13" y="184" width="19" height="21" rx="2" fill="#9a9da2"/><rect x="42" y="184" width="19" height="21" rx="2" fill="#9a9da2"/>
+<text x="37" y="148" font-family="sans-serif" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">FREENOVE</text><text x="37" y="157" font-family="sans-serif" font-size="5.5" fill="#fff" text-anchor="middle">ESP32-S3 CAM</text>
+<circle cx="5" cy="30.0" r="1.6" fill="#d9b45b"/><circle cx="69" cy="30.0" r="1.6" fill="#d9b45b"/><circle cx="5" cy="38.9" r="1.6" fill="#d9b45b"/><circle cx="69" cy="38.9" r="1.6" fill="#d9b45b"/><circle cx="5" cy="47.8" r="1.6" fill="#d9b45b"/><circle cx="69" cy="47.8" r="1.6" fill="#d9b45b"/><circle cx="5" cy="56.7" r="1.6" fill="#d9b45b"/><circle cx="69" cy="56.7" r="1.6" fill="#d9b45b"/><circle cx="5" cy="65.6" r="1.6" fill="#d9b45b"/><circle cx="69" cy="65.6" r="1.6" fill="#d9b45b"/><circle cx="5" cy="74.5" r="1.6" fill="#d9b45b"/><circle cx="69" cy="74.5" r="1.6" fill="#d9b45b"/><circle cx="5" cy="83.4" r="1.6" fill="#d9b45b"/><circle cx="69" cy="83.4" r="1.6" fill="#d9b45b"/><circle cx="5" cy="92.3" r="1.6" fill="#d9b45b"/><circle cx="69" cy="92.3" r="1.6" fill="#d9b45b"/><circle cx="5" cy="101.2" r="1.6" fill="#d9b45b"/><circle cx="69" cy="101.2" r="1.6" fill="#d9b45b"/><circle cx="5" cy="110.1" r="1.6" fill="#d9b45b"/><circle cx="69" cy="110.1" r="1.6" fill="#d9b45b"/><circle cx="5" cy="119.0" r="1.6" fill="#d9b45b"/><circle cx="69" cy="119.0" r="1.6" fill="#d9b45b"/><circle cx="5" cy="127.9" r="1.6" fill="#d9b45b"/><circle cx="69" cy="127.9" r="1.6" fill="#d9b45b"/><circle cx="5" cy="136.8" r="1.6" fill="#d9b45b"/><circle cx="69" cy="136.8" r="1.6" fill="#d9b45b"/><circle cx="5" cy="145.7" r="1.6" fill="#d9b45b"/><circle cx="69" cy="145.7" r="1.6" fill="#d9b45b"/><circle cx="5" cy="154.6" r="1.6" fill="#d9b45b"/><circle cx="69" cy="154.6" r="1.6" fill="#d9b45b"/><circle cx="5" cy="163.5" r="1.6" fill="#d9b45b"/><circle cx="69" cy="163.5" r="1.6" fill="#d9b45b"/><circle cx="5" cy="172.4" r="1.6" fill="#d9b45b"/><circle cx="69" cy="172.4" r="1.6" fill="#d9b45b"/><circle cx="5" cy="181.3" r="1.6" fill="#d9b45b"/><circle cx="69" cy="181.3" r="1.6" fill="#d9b45b"/><circle cx="5" cy="190.2" r="1.6" fill="#d9b45b"/><circle cx="69" cy="190.2" r="1.6" fill="#d9b45b"/><circle cx="5" cy="199.1" r="1.6" fill="#d9b45b"/><circle cx="69" cy="199.1" r="1.6" fill="#d9b45b"/>
+<circle id="OF_pin1" style="opacity:0;fill:#eb0064" cx="69" cy="47.8" r="3.4"/>
+<circle id="OF_pin2" style="opacity:0;fill:#eb0064" cx="69" cy="56.7" r="3.4"/>
+<circle id="OF_pin14" style="opacity:0;fill:#eb0064" cx="5" cy="190.2" r="3.4"/>
+<circle id="OF_pin21" style="opacity:0;fill:#eb0064" cx="69" cy="181.3" r="3.4"/>
+<circle id="OF_pin38" style="opacity:0;fill:#eb0064" cx="69" cy="101.2" r="3.4"/>
+<circle id="OF_pin39" style="opacity:0;fill:#eb0064" cx="69" cy="92.3" r="3.4"/>
+<circle id="OF_pin40" style="opacity:0;fill:#eb0064" cx="69" cy="83.4" r="3.4"/>
+<circle id="OF_pin41" style="opacity:0;fill:#eb0064" cx="69" cy="74.5" r="3.4"/>
+<circle id="OF_pin42" style="opacity:0;fill:#eb0064" cx="69" cy="65.6" r="3.4"/>
+<circle id="OF_pin47" style="opacity:0;fill:#eb0064" cx="69" cy="172.4" r="3.4"/>
+</svg>

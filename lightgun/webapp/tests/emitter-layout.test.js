@@ -8,10 +8,10 @@ const L=context.OF.EmitterLayout,records=context.shared.cameraOptics;
 // Shapes the firmware tells apart reliably: upright up to 0.85, wide from 1.3 (corners) or 1.5.
 const nonSquare=r=>r<=.85+1e-12||r>=1.3-1e-12;
 test('manufacturer fields and firmware optical coefficients are generated together',()=>{
- assert.equal(records.length,3);assert.equal(records[0].vertical,23);assert.equal(records[0].horizontal,33);
+ assert.equal(records.length,4);assert.equal(records[0].vertical,23);assert.equal(records[0].horizontal,33);
  assert.equal(records[2].horizontal,111.3);assert.equal(records[2].k1,-.128946);assert.equal(records[2].sensorX,98);
  assert.equal(records[0].coordinateX,1024);assert.equal(records[0].coordinateY,768);
- assert.equal(records[2].coordinateX,4096);
+ assert.equal(records[2].coordinateX,4096);assert.equal(records[3].horizontal,55.4);assert.equal(records[3].coordinateX,5120);
 });
 test('physical dimensions use diagonal AND aspect ratio',()=>{
  const d=L.dimensions(55,16/9);assert.ok(Math.abs(d.width-1.2176)<.001);assert.ok(Math.abs(d.height-.6849)<.001);

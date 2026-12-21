@@ -109,6 +109,14 @@ public:
     static DataFormat_e DataFormat() { return activeFormat; }
     static void SetSensitivity(Sensitivity_e sensitivity);
 
+    // EN: Rate at which Read() is called. Never below the 209 Hz of the IR cameras: a slower camera
+    //     answers Error_DataMismatch until it has a new frame, so a frame is used soon after it is
+    //     ready, and the timer set at boot stays right when another camera model is chosen.
+    // IT: Frequenza delle chiamate a Read(). Mai sotto i 209 Hz delle cam IR: una cam piu' lenta
+    //     risponde Error_DataMismatch finche' non ha un nuovo fotogramma, che viene cosi' usato appena
+    //     pronto, e il timer impostato all'avvio resta giusto se si sceglie un altro modello di cam.
+    static int PollRate() { return activeProfile->fps > 209 ? activeProfile->fps : 209; }
+
     static bool IsReady() { return ready; }
     static const int* XPositions() { return activeX; }
     static const int* YPositions() { return activeY; }
@@ -179,6 +187,16 @@ private:
     static void SensitivityPAJ7025R2(uint8_t sensitivity);
     static void SensitivityPAJ7025R3(uint8_t sensitivity);
     static void EndPAJ7025();
+
+    #ifdef OV2640_CAM
+    // OmniVision OV2640 (OpenFIRECameraOV2640.cpp)
+    static bool BeginOV2640(uint8_t sensitivity);
+    static int ReadOV2640Basic();
+    static int ReadOV2640Extended();
+    static void DataFormatOV2640(DataFormat_e format);
+    static void SensitivityOV2640(uint8_t sensitivity);
+    static void EndOV2640();
+    #endif // OV2640_CAM
 };
 
 #endif // OPENFIRE_CAMERA_H

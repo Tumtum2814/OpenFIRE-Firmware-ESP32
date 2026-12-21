@@ -87,6 +87,27 @@ Free GPIO, available in Board Layout: 1, 2, 6, 10, 39.
 
 Free GPIO, available in Board Layout: 1, 2, 3, 14, 15, 16, 17, 18, 38, 39, 40, 41, 42, 45.
 
+### Freenove ESP32-S3-WROOM CAM (N8R8)
+
+This board carries an OV2640 camera, which can track the lit screen without IR emitters. An I2C IR camera can be fitted as well; **Infrared Camera Model** in the Settings tab selects which of the two is used.
+
+| GPIO | Default function |
+| ---: | --- |
+| 1 | Temperature Sensor |
+| 2 | Solenoid Signal (also the builtin LED) |
+| 14 | Trigger |
+| 21 | Button A |
+| 38 | Camera SDA |
+| 39 | Camera SCL |
+| 40 | Button C |
+| 41 | Start |
+| 42 | Select |
+| 47 | Button B |
+
+GPIO 4-13 and 15-18 belong to the camera, 35-37 to the PSRAM and 48 to the builtin NeoPixel. GPIO 38-40 are shared with the microSD slot, which must stay empty.
+
+With the OV2640, use the Square layout and a thin white border around the game, so that the outline of the screen stays lit in dark scenes. The exposure presets and the lens values are starting points that have not been tried on the hardware yet. The PC tests of the corner detection are in `test/native` (`run.sh`).
+
 
 ---
 

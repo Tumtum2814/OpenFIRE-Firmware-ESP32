@@ -483,6 +483,8 @@
     "DFRobot SEN0158 / WiiCam": "DFRobot SEN0158 / WiiCam",
     "PixArt PAJ7025 R2": "PixArt PAJ7025 R2",
     "PixArt PAJ7025 R3": "PixArt PAJ7025 R3",
+    "OV2640 (no emitters)": "OV2640 (senza emettitori)",
+    "<html><head/><body><p>This is the <span style=\" font-weight:700;\">ordinary camera</span> on the Freenove ESP32-S3 board. It needs no emitters: it finds the corners of the lit screen.</p><p>A thin white border around the game keeps it working in dark scenes.</p></body></html>": "<html><head/><body><p>Questa è la <span style=\" font-weight:700;\">normale fotocamera</span> della scheda Freenove ESP32-S3. Non richiede emettitori: trova gli angoli dello schermo acceso.</p><p>Un sottile bordo bianco attorno al gioco la fa funzionare anche nelle scene scure.</p></body></html>",
     "Unmapped": "Non assegnato",
     "Trigger": "Grilletto",
     "Button A": "Pulsante A",

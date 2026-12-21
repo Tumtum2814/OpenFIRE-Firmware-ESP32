@@ -63,6 +63,8 @@
     #define OPENFIRE_BOARD "waveshare-esp32-s3-pico"
 #elifdef ARDUINO_WAVESHARE_ESP32_S3_ZERO
     #define OPENFIRE_BOARD "waveshare-esp32-s3-zero"
+#elifdef ARDUINO_FREENOVE_ESP32_S3_CAM
+    #define OPENFIRE_BOARD "freenove-esp32-s3-cam"
 #elifdef ARDUINO_GENERIC_RP2350
     #define OPENFIRE_BOARD "generic-rp2350"
 #else
@@ -405,6 +407,7 @@ public:
         DFRobot_SEN0158 = 0,
         PixArt_PAJ7025R2,
         PixArt_PAJ7025R3,
+        OmniVision_OV2640,  // no emitters: finds the corners of the lit screen (boards with OV2640_CAM only)
         // Add here
         cameraModelCount
     } cameraModel_e;
@@ -645,6 +648,22 @@ public:
                                      /*40*/ btnUnmapped,    btnUnmapped,    btnUnmapped,    unavailable,    unavailable,
                                      /*45*/ btnUnmapped,    unavailable,    unavailable,    unavailable                     }},
         //=====================================================================================================================
+        // Freenove ESP32-S3-WROOM CAM (FNK0085)
+        // Board Type: ESP32
+        // Notes: pins 4-13 & 15-18 belong to the OV2640 camera, 35-37 to the PSRAM, 48 to the builtin NeoPixel;
+        //        38-40 are wired to the microSD slot, which must stay empty;
+        //        pin 2 also drives the builtin LED, which keeps the solenoid off while the board starts
+        {"freenove-esp32-s3-cam",   {/*00*/ unavailable,    tempPin,        solenoidPin,    unavailable,    unavailable,
+                                     /*05*/ unavailable,    unavailable,    unavailable,    unavailable,    unavailable,
+                                     /*10*/ unavailable,    unavailable,    unavailable,    unavailable,    btnTrigger,
+                                     /*15*/ unavailable,    unavailable,    unavailable,    unavailable,    unavailable,
+                                     /*20*/ unavailable,    btnGunA,        unavailable,    unavailable,    unavailable,
+                                     /*25*/ unavailable,    unavailable,    unavailable,    unavailable,    unavailable,
+                                     /*30*/ unavailable,    unavailable,    unavailable,    unavailable,    unavailable,
+                                     /*35*/ unavailable,    unavailable,    unavailable,    camSDA,         camSCL,
+                                     /*40*/ btnGunC,        btnStart,       btnSelect,      unavailable,    unavailable,
+                                     /*45*/ unavailable,    unavailable,    btnGunB,        unavailable}},
+        //=====================================================================================================================
         /* more ESP boards should be added here */
     };
 
@@ -665,6 +684,7 @@ public:
         {"esp32-s3-devkitc-1",      "ESP32-S3 WROOM-1 DevkitC-1"},
         {"waveshare-esp32-s3-pico", "Waveshare ESP32-S3-Pico"},
         {"waveshare-esp32-s3-zero", "Waveshare ESP32-S3-Zero"},
+        {"freenove-esp32-s3-cam",   "Freenove ESP32-S3-WROOM CAM"},
         // Add more here!
         {"generic-rp2350",          "Unknown RP2350 Board"},
         {"generic",                 "Unknown RP2040 Board"}
@@ -924,6 +944,20 @@ public:
                                      /*35*/   posNothing,     posNothing,     posNothing,  16 | posLeft,   15 | posLeft,
                                      /*40*/ 14 | posLeft,   13 | posLeft,  12 | posLeft,      posNothing,     posNothing,
                                      /*45*/ 11 | posLeft,     posNothing,     posNothing,     posNothing                    }},
+        //=====================================================================================================================
+        // Freenove ESP32-S3-WROOM CAM (FNK0085)
+        // Board Type: ESP32-S3
+        // Notes: only the pins left free by the camera, the PSRAM and the builtin NeoPixel are shown
+        {"freenove-esp32-s3-cam",   {/*00*/ posNothing,     3  | posRight,  4  | posRight,  posNothing,     posNothing,
+                                     /*05*/ posNothing,     posNothing,     posNothing,     posNothing,     posNothing,
+                                     /*10*/ posNothing,     posNothing,     posNothing,     posNothing,     19 | posLeft,
+                                     /*15*/ posNothing,     posNothing,     posNothing,     posNothing,     posNothing,
+                                     /*20*/ posNothing,     18 | posRight,  posNothing,     posNothing,     posNothing,
+                                     /*25*/ posNothing,     posNothing,     posNothing,     posNothing,     posNothing,
+                                     /*30*/ posNothing,     posNothing,     posNothing,     posNothing,     posNothing,
+                                     /*35*/ posNothing,     posNothing,     posNothing,     9  | posRight,  8  | posRight,
+                                     /*40*/ 7  | posRight,  6  | posRight,  5  | posRight,  posNothing,     posNothing,
+                                     /*45*/ posNothing,     posNothing,     17 | posRight,  posNothing}},
         //=====================================================================================================================
 
         // Insert new ESP layouts below this one!

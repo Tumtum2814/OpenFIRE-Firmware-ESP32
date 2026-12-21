@@ -55,6 +55,7 @@ constexpr float IR_DIAMOND_MONITOR_RATIO =
 
 constexpr uint32_t DFROBOT_I2C_CLOCK = 1000000U; // 1 MHz I2C
 constexpr uint32_t PAJ7025_SPI_CLOCK = 2000000U; // 2 MHz SPI
+constexpr uint32_t OV2640_XCLK = 20000000U;      // 20 MHz master clock, sets the frame rate
 
 // ============================================================================
 // CAMERA PROFILE DATA
@@ -349,6 +350,30 @@ static constexpr CameraProfile PixArt_PAJ7025R3 = MakeProfile(
     1.5f,                         // Lens correction upper limit
     0.8f,                         // Lens correction lower limit
     0.378f / 0.539f               // Lens focal ratio: nominal EFL / sensor half-width (mm)
+);
+
+// ---------------------------------------------------------------------------
+// OmniVision OV2640
+// Ordinary camera, no emitters: the backend finds the screen corners in a 320 x 240 frame
+// and gives them in 1/16 pixel.
+// Lens: nominal 66.5 degree field of view, taken as the diagonal; NOT a measured calibration.
+// Frame rate: expected from the sensor clocks (20 MHz x 2 / 4, 595 x 336 clocks), NOT measured.
+// ---------------------------------------------------------------------------
+static constexpr CameraProfile OmniVision_OV2640 = MakeProfile(
+    OF_Const::OmniVision_OV2640,  // Camera model
+    5120,                         // Virtual/output coordinate resolution X
+    3840,                         // Virtual/output coordinate resolution Y
+    0,                            // OpenFIRE internal precision shift (virtual coordinates << shift)
+    320,                          // Real sensor resolution X
+    240,                          // Real sensor resolution Y
+    1.0f,                         // Sensor noise factor
+    50,                           // Camera FPS
+    OV2640_XCLK,                  // Camera master clock
+    0.0f,                         // Lens radial correction K1
+    0.0f,                         // Lens radial correction K2
+    1.2f,                         // Lens correction upper limit
+    0.8f,                         // Lens correction lower limit
+    1.0f / 0.52447f               // Lens focal ratio: 1 / (tan(66.5 deg / 2) * 4 / 5)
 );
 
 /*
